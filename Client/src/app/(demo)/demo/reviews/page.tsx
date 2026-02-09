@@ -32,8 +32,8 @@ export default function DemoReviewsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Code Reviews</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Code Reviews</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
           View and manage AI-generated code reviews across all your repositories.
         </p>
       </div>

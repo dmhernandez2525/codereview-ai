@@ -67,7 +67,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Stats grid */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
           <Card key={stat.name}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -127,7 +127,7 @@ export default function DashboardPage() {
       </Card>
 
       {/* Quick actions */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card className="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
           <CardContent className="flex items-center gap-4 pt-6">
             <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">

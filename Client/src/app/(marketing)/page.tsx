@@ -4,7 +4,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-gray-50 to-white px-6 py-24 dark:from-gray-900 dark:to-gray-950 lg:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-b from-gray-50 to-white px-4 py-16 dark:from-gray-900 dark:to-gray-950 sm:px-6 sm:py-24 lg:py-32">
         <div className="mx-auto max-w-4xl text-center">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm text-primary">
             <SparklesIcon className="h-4 w-4" />
@@ -18,12 +18,12 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-400 sm:mt-6 sm:text-lg">
             Get instant, AI-powered code reviews on every pull request. Find bugs, security issues,
             and style problems before they reach production.
           </p>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:mt-10 sm:flex-row">
             <Link
               href="/register"
               className="w-full rounded-lg bg-primary px-8 py-3 font-semibold text-white hover:bg-primary/90 sm:w-auto"
@@ -45,7 +45,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Grid */}
-      <section className="border-y bg-white px-6 py-24 dark:bg-gray-950">
+      <section className="border-y bg-white px-4 py-16 dark:bg-gray-950 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
@@ -56,7 +56,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:mt-16 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
             <FeatureCard
               icon={<BoltIcon className="h-6 w-6" />}
               title="Instant Reviews"
@@ -92,7 +92,7 @@ export default function HomePage() {
       </section>
 
       {/* How It Works */}
-      <section className="px-6 py-24">
+      <section className="px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">How it works</h2>
@@ -101,7 +101,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:mt-16 sm:gap-8 md:grid-cols-3">
             <Step
               number="1"
               title="Connect Your Repo"
@@ -122,7 +122,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-primary px-6 py-24">
+      <section className="bg-primary px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Ready to improve your code quality?

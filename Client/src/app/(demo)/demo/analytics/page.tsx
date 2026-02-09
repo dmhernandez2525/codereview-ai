@@ -56,14 +56,14 @@ export default function DemoAnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Analytics</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Analytics</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
           Track your code review metrics and AI usage across all repositories.
         </p>
       </div>
 
       {/* Key metrics */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {dashboardStats.map((stat) => (
           <Card key={stat.name}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -149,7 +149,7 @@ export default function DemoAnalyticsPage() {
           <CardDescription>Reviews processed per day this week</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-end justify-between h-48 gap-2">
+          <div className="flex items-end justify-between h-36 gap-1 sm:h-48 sm:gap-2">
             {analytics.reviewsByDay.map((day) => (
               <div key={day.day} className="flex-1 flex flex-col items-center gap-2">
                 <div className="w-full flex flex-col items-center">
@@ -169,7 +169,7 @@ export default function DemoAnalyticsPage() {
       </Card>
 
       {/* Performance metrics */}
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Success Rate</CardTitle>
@@ -227,7 +227,7 @@ export default function DemoAnalyticsPage() {
           <CardDescription>Tokens consumed by AI model</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">

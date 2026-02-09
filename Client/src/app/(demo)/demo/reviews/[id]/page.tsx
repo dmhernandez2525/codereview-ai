@@ -18,7 +18,7 @@ export default function DemoReviewDetailPage() {
     return (
       <div className="flex flex-col items-center justify-center py-20">
         <NotFoundIcon className="h-16 w-16 text-muted-foreground mb-4" />
-        <h1 className="text-2xl font-bold">Review Not Found</h1>
+        <h1 className="text-xl sm:text-2xl font-bold">Review Not Found</h1>
         <p className="text-muted-foreground mt-2">The review you are looking for does not exist.</p>
         <Link href="/demo/reviews">
           <Button className="mt-6">Back to Reviews</Button>
@@ -81,7 +81,7 @@ export default function DemoReviewDetailPage() {
               <ExternalLinkIcon className="h-3.5 w-3.5" />
             </a>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">{review.prTitle}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">{review.prTitle}</h1>
           <p className="text-muted-foreground mt-1">
             {review.repository?.fullName} - PR #{review.prNumber} by {review.prAuthor}
           </p>
@@ -95,7 +95,7 @@ export default function DemoReviewDetailPage() {
       </div>
 
       {/* Stats cards */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
