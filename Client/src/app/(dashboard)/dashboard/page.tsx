@@ -58,7 +58,7 @@ export default function DashboardPage() {
     <div className="space-y-8">
       {/* Welcome header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
           Welcome back, {user?.username || 'User'}
         </h1>
         <p className="text-muted-foreground">

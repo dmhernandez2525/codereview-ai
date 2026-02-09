@@ -79,14 +79,14 @@ export default function PricingPage() {
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="text-center">
-          <h1 className="text-4xl font-bold tracking-tight">Simple, transparent pricing</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Simple, transparent pricing</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
             Start for free, upgrade when you need more. No hidden fees.
           </p>
         </div>
 
         {/* Pricing Grid */}
-        <div className="mt-16 grid gap-8 lg:grid-cols-4">
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan) => (
             <div
               key={plan.name}
@@ -137,7 +137,7 @@ export default function PricingPage() {
         </div>
 
         {/* Enterprise */}
-        <div className="mt-16 rounded-2xl border border-gray-200 bg-gray-50 p-8 dark:border-gray-800 dark:bg-gray-900">
+        <div className="mt-16 rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:p-8 dark:border-gray-800 dark:bg-gray-900">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div>
               <h3 className="text-xl font-semibold">Enterprise</h3>

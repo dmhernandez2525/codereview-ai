@@ -12,7 +12,7 @@ export default function DemoDashboardPage() {
     <div className="space-y-8">
       {/* Welcome header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Welcome back, {user.username}</h1>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Welcome back, {user.username}</h1>
         <p className="text-muted-foreground">
           Here&apos;s what&apos;s happening with your code reviews.
         </p>

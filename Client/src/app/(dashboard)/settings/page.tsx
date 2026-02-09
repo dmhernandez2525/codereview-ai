@@ -27,12 +27,12 @@ export default function SettingsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">Manage your account settings and preferences.</p>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Settings</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">Manage your account settings and preferences.</p>
       </div>
 
       {/* Settings Navigation */}
-      <div className="flex gap-2 border-b pb-4">
+      <div className="flex gap-2 overflow-x-auto border-b pb-4">
         <Link href="/settings">
           <Button variant="secondary" size="sm">
             Profile
@@ -95,14 +95,14 @@ export default function SettingsPage() {
           <CardDescription>Irreversible and destructive actions.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-medium">Delete Account</p>
               <p className="text-sm text-muted-foreground">
                 Permanently delete your account and all associated data.
               </p>
             </div>
-            <Button variant="destructive">Delete Account</Button>
+            <Button variant="destructive" className="shrink-0">Delete Account</Button>
           </div>
         </CardContent>
       </Card>

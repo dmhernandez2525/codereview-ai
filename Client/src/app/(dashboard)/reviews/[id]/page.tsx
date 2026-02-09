@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
 
-import type { ReviewFull, ReviewComment } from '@/lib/api';
-
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+
+import type { ReviewFull, ReviewComment } from '@/lib/api';
 
 // Mock data for demonstration
 const mockReview: ReviewFull = {
@@ -199,7 +199,7 @@ export default function ReviewDetailPage() {
             <ChevronRightIcon className="h-4 w-4" />
             <span>Review #{params.id}</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
             PR #{review.prNumber}: {review.prTitle}
           </h1>
           <div className="mt-1 flex items-center gap-3 text-sm text-muted-foreground">
@@ -227,7 +227,7 @@ export default function ReviewDetailPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium">Total Comments</CardTitle>
@@ -286,9 +286,9 @@ export default function ReviewDetailPage() {
                 onClick={() => toggleFile(filePath)}
                 className="flex w-full items-center justify-between p-4 text-left hover:bg-gray-50 dark:hover:bg-gray-800"
               >
-                <div className="flex items-center gap-3">
-                  <FileIcon className="h-5 w-5 text-muted-foreground" />
-                  <span className="font-mono text-sm">{filePath}</span>
+                <div className="flex items-center gap-3 min-w-0">
+                  <FileIcon className="h-5 w-5 shrink-0 text-muted-foreground" />
+                  <span className="font-mono text-sm truncate">{filePath}</span>
                   <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-700">
                     {comments.length} {comments.length === 1 ? 'comment' : 'comments'}
                   </span>
@@ -328,7 +328,7 @@ export default function ReviewDetailPage() {
           <CardTitle className="text-sm">Technical Details</CardTitle>
         </CardHeader>
         <CardContent>
-          <dl className="grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-3 text-sm sm:gap-4 md:grid-cols-4">
             <div>
               <dt className="text-muted-foreground">Head SHA</dt>
               <dd className="font-mono">{review.headSha.substring(0, 7)}</dd>

@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-import type { Review } from '@/lib/api';
-
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -17,6 +15,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+
+import type { Review } from '@/lib/api';
 
 // Mock data for demonstration
 const mockReviews: Review[] = [
@@ -256,8 +256,8 @@ export default function ReviewsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Reviews</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Reviews</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
           View and manage AI code reviews across all your repositories.
         </p>
       </div>
@@ -301,15 +301,16 @@ export default function ReviewsPage() {
           <CardTitle>Review History</CardTitle>
         </CardHeader>
         <CardContent>
+          <div className="overflow-x-auto -mx-6 px-6">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Pull Request</TableHead>
-                <TableHead>Repository</TableHead>
+                <TableHead className="hidden sm:table-cell">Repository</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Tokens</TableHead>
-                <TableHead>Duration</TableHead>
-                <TableHead>Created</TableHead>
+                <TableHead className="hidden md:table-cell">Tokens</TableHead>
+                <TableHead className="hidden md:table-cell">Duration</TableHead>
+                <TableHead className="hidden sm:table-cell">Created</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -330,7 +331,7 @@ export default function ReviewsPage() {
                       <div className="text-xs text-muted-foreground">by {review.prAuthor}</div>
                     </div>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     {review.repository ? (
                       <Link
                         href={`/repositories/${review.repository.id}`}
@@ -350,7 +351,7 @@ export default function ReviewsPage() {
                       </div>
                     )}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden md:table-cell">
                     {review.tokensUsed > 0 ? (
                       <div className="flex items-center gap-1">
                         <TokenIcon className="h-3 w-3 text-muted-foreground" />
@@ -360,7 +361,7 @@ export default function ReviewsPage() {
                       <span className="text-muted-foreground">-</span>
                     )}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden md:table-cell">
                     {review.processingTime > 0 ? (
                       <div className="flex items-center gap-1">
                         <ClockIcon className="h-3 w-3 text-muted-foreground" />
@@ -370,7 +371,7 @@ export default function ReviewsPage() {
                       <span className="text-muted-foreground">-</span>
                     )}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     <div className="text-sm">{formatDate(review.createdAt)}</div>
                   </TableCell>
                   <TableCell className="text-right">
@@ -385,6 +386,7 @@ export default function ReviewsPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
 
           {filteredReviews.length === 0 && (
             <div className="py-12 text-center">
