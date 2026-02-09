@@ -1,17 +1,17 @@
 export default function FeaturesPage() {
   return (
-    <div className="px-6 py-24">
+    <div className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="text-center">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Features</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-400 sm:text-lg">
             Powerful AI-driven code review capabilities built for modern development teams.
           </p>
         </div>
 
         {/* Feature Sections */}
-        <div className="mt-24 space-y-24">
+        <div className="mt-12 space-y-16 sm:mt-24 sm:space-y-24">
           {/* AI-Powered Reviews */}
           <FeatureSection
             badge="Core Feature"

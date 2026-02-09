@@ -17,8 +17,8 @@ export default function DemoSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">Manage your account settings and preferences.</p>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Settings</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">Manage your account settings and preferences.</p>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6">
@@ -112,7 +112,7 @@ function ProfileSettings({ user }: { user: { username: string; email: string } }
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="username">Username</Label>
             <Input id="username" defaultValue={user.username} disabled />
@@ -177,7 +177,7 @@ function ApiKeysSettings() {
         </CardHeader>
         <CardContent className="space-y-4">
           {demoApiKeys.map((key) => (
-            <div key={key.id} className="flex items-center justify-between p-4 border rounded-lg">
+            <div key={key.id} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-4 border rounded-lg">
               <div className="flex items-center gap-4">
                 <div
                   className={`p-2 rounded-lg ${
@@ -280,8 +280,8 @@ function NotificationSettings() {
         <CardDescription>Choose how you want to be notified about activity.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="space-y-6">
-          <div className="grid grid-cols-[1fr_80px_80px] gap-4 text-sm font-medium text-muted-foreground pb-2 border-b">
+        <div className="space-y-6 overflow-x-auto">
+          <div className="grid grid-cols-[1fr_60px_60px] sm:grid-cols-[1fr_80px_80px] gap-3 sm:gap-4 text-sm font-medium text-muted-foreground pb-2 border-b min-w-0">
             <span>Notification</span>
             <span className="text-center">Email</span>
             <span className="text-center">Push</span>
@@ -289,7 +289,7 @@ function NotificationSettings() {
           {notifications.map((notification) => (
             <div
               key={notification.id}
-              className="grid grid-cols-[1fr_80px_80px] gap-4 items-center"
+              className="grid grid-cols-[1fr_60px_60px] sm:grid-cols-[1fr_80px_80px] gap-3 sm:gap-4 items-center"
             >
               <div>
                 <p className="font-medium">{notification.title}</p>
@@ -321,12 +321,12 @@ function BillingSettings() {
           <CardDescription>You are currently on the Free plan.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-between p-4 border rounded-lg bg-gray-50 dark:bg-gray-800">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-4 border rounded-lg bg-gray-50 dark:bg-gray-800">
             <div>
               <p className="font-semibold text-lg">Free Plan</p>
               <p className="text-sm text-muted-foreground">100 reviews/month - Basic AI models</p>
             </div>
-            <span className="px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full">
+            <span className="self-start sm:self-auto px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full">
               Current
             </span>
           </div>

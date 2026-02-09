@@ -75,18 +75,18 @@ const plans = [
 
 export default function PricingPage() {
   return (
-    <div className="px-6 py-24">
+    <div className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="text-center">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Simple, transparent pricing</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-400 sm:text-lg">
             Start for free, upgrade when you need more. No hidden fees.
           </p>
         </div>
 
         {/* Pricing Grid */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan) => (
             <div
               key={plan.name}
@@ -94,7 +94,7 @@ export default function PricingPage() {
                 plan.popular
                   ? 'border-primary bg-primary/5 ring-2 ring-primary'
                   : 'border-gray-200 dark:border-gray-800'
-              } p-6`}
+              } p-4 sm:p-6`}
             >
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -107,7 +107,7 @@ export default function PricingPage() {
               <div className="text-center">
                 <h3 className="text-lg font-semibold">{plan.name}</h3>
                 <div className="mt-4">
-                  <span className="text-4xl font-bold">{plan.price}</span>
+                  <span className="text-3xl sm:text-4xl font-bold">{plan.price}</span>
                   <span className="text-sm text-gray-600 dark:text-gray-400">/{plan.period}</span>
                 </div>
                 <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{plan.description}</p>
@@ -137,7 +137,7 @@ export default function PricingPage() {
         </div>
 
         {/* Enterprise */}
-        <div className="mt-16 rounded-2xl border border-gray-200 bg-gray-50 p-5 sm:p-8 dark:border-gray-800 dark:bg-gray-900">
+        <div className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900 sm:mt-16 sm:p-8">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div>
               <h3 className="text-xl font-semibold">Enterprise</h3>
@@ -166,8 +166,8 @@ export default function PricingPage() {
         </div>
 
         {/* FAQ */}
-        <div className="mt-24">
-          <h2 className="text-center text-2xl font-bold">Frequently asked questions</h2>
+        <div className="mt-16 sm:mt-24">
+          <h2 className="text-center text-xl font-bold sm:text-2xl">Frequently asked questions</h2>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             <FAQ
               question="What is BYOK?"

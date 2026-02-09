@@ -7,7 +7,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
     <div className="min-h-screen bg-white dark:bg-gray-950">
       {/* Navigation */}
       <header className="fixed left-0 right-0 top-0 z-50 border-b bg-white/80 backdrop-blur-sm dark:bg-gray-950/80">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
             <CodeIcon className="h-8 w-8 text-primary" />
             <span className="text-xl font-bold">CodeReview AI</span>
@@ -56,7 +56,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
 
       {/* Footer */}
       <footer className="border-t bg-gray-50 dark:bg-gray-900">
-        <div className="mx-auto max-w-7xl px-6 py-12">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             <div>
               <div className="flex items-center gap-2">
@@ -132,7 +132,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             </div>
           </div>
 
-          <div className="mt-12 border-t pt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+          <div className="mt-8 border-t pt-6 text-center text-sm text-gray-600 dark:text-gray-400 sm:mt-12 sm:pt-8">
             © {new Date().getFullYear()} CodeReview AI. All rights reserved.
           </div>
         </div>
