@@ -146,10 +146,10 @@ export default function RepositoriesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Repositories</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Repositories</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">
             Manage your connected repositories and their review settings.
           </p>
         </div>
@@ -183,7 +183,7 @@ export default function RepositoriesPage() {
       </div>
 
       {/* Stats cards */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium">Total Repositories</CardTitle>
@@ -238,14 +238,15 @@ export default function RepositoriesPage() {
           <CardTitle>Connected Repositories</CardTitle>
         </CardHeader>
         <CardContent>
+          <div className="overflow-x-auto -mx-6 px-6">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Repository</TableHead>
-                <TableHead>Platform</TableHead>
+                <TableHead className="hidden sm:table-cell">Platform</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Reviews</TableHead>
-                <TableHead>Last Review</TableHead>
+                <TableHead className="hidden sm:table-cell">Reviews</TableHead>
+                <TableHead className="hidden md:table-cell">Last Review</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -268,7 +269,7 @@ export default function RepositoriesPage() {
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     <div className="flex items-center gap-2">
                       <PlatformIcon platform={repo.platform} />
                       <span className="capitalize">{repo.platform}</span>
@@ -277,13 +278,13 @@ export default function RepositoriesPage() {
                   <TableCell>
                     <StatusBadge active={repo.isActive} />
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     <div>
                       <span className="font-medium">{repo.stats.completedReviews}</span>
                       <span className="text-muted-foreground"> / {repo.stats.totalReviews}</span>
                     </div>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden md:table-cell">
                     <div>
                       <div className="text-sm">{formatDate(repo.stats.lastReviewAt)}</div>
                       {repo.stats.lastReviewStatus && (
@@ -316,6 +317,7 @@ export default function RepositoriesPage() {
               ))}
             </TableBody>
           </Table>
+          </div>
 
           {repositories.length === 0 && (
             <div className="py-12 text-center">

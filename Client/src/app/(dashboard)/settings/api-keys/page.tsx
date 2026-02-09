@@ -132,12 +132,12 @@ export default function ApiKeysPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">Manage your account settings and preferences.</p>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Settings</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">Manage your account settings and preferences.</p>
       </div>
 
       {/* Settings Navigation */}
-      <div className="flex gap-2 border-b pb-4">
+      <div className="flex gap-2 overflow-x-auto border-b pb-4">
         <Link href="/settings">
           <Button variant="ghost" size="sm">
             Profile
@@ -157,7 +157,7 @@ export default function ApiKeysPage() {
 
       {/* API Keys Card */}
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle>API Keys</CardTitle>
             <CardDescription>
@@ -243,7 +243,7 @@ export default function ApiKeysPage() {
               {apiKeys.map((key) => (
                 <div
                   key={key.id}
-                  className="flex items-center justify-between rounded-lg border p-4"
+                  className="flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800">

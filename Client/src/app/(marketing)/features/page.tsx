@@ -4,7 +4,7 @@ export default function FeaturesPage() {
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="text-center">
-          <h1 className="text-4xl font-bold tracking-tight">Features</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Features</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
             Powerful AI-driven code review capabilities built for modern development teams.
           </p>
@@ -139,7 +139,7 @@ function FeatureSection({
         <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
           {badge}
         </span>
-        <h2 className="mt-4 text-3xl font-bold">{title}</h2>
+        <h2 className="mt-4 text-2xl sm:text-3xl font-bold">{title}</h2>
         <p className="mt-4 text-gray-600 dark:text-gray-400">{description}</p>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
           {features.map((feature) => (

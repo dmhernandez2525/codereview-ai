@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
 
+import { DemoBottomNav } from '@/components/bottom-nav';
 import { Button } from '@/components/ui/button';
 import { DemoProvider, useDemo } from '@/lib/demo';
 
@@ -19,7 +19,6 @@ const navigation = [
 function DemoLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, exitDemo } = useDemo();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -35,52 +34,6 @@ function DemoLayoutContent({ children }: { children: React.ReactNode }) {
         <Link href="/register" className="underline hover:no-underline">
           Sign up for free
         </Link>
-      </div>
-
-      {/* Mobile sidebar backdrop */}
-      {sidebarOpen && (
-        <button
-          type="button"
-          className="fixed inset-0 z-40 bg-gray-600/75 lg:hidden cursor-default"
-          onClick={() => setSidebarOpen(false)}
-          aria-label="Close sidebar"
-        />
-      )}
-
-      {/* Mobile sidebar */}
-      <div
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-gray-800 transform transition-transform duration-300 ease-in-out lg:hidden ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
-        style={{ top: '40px' }}
-      >
-        <div className="flex h-full flex-col">
-          <div className="flex h-16 items-center justify-between px-4 border-b">
-            <Link href="/demo" className="flex items-center gap-2 font-semibold">
-              <CodeReviewIcon className="h-6 w-6" />
-              <span>CodeReview AI</span>
-            </Link>
-            <button onClick={() => setSidebarOpen(false)} className="text-gray-500">
-              <CloseIcon className="h-6 w-6" />
-            </button>
-          </div>
-          <nav className="flex-1 space-y-1 px-2 py-4">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
-                  pathname === item.href
-                    ? 'bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-white'
-                    : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'
-                }`}
-              >
-                <item.icon className="h-5 w-5" />
-                {item.name}
-              </Link>
-            ))}
-          </nav>
-        </div>
       </div>
 
       {/* Desktop sidebar */}
@@ -118,14 +71,6 @@ function DemoLayoutContent({ children }: { children: React.ReactNode }) {
       <div className="lg:pl-64">
         {/* Top header */}
         <header className="sticky top-10 z-30 flex h-16 items-center gap-4 border-b bg-white dark:bg-gray-800 dark:border-gray-700 px-4 sm:px-6">
-          <button
-            type="button"
-            className="lg:hidden -ml-2 inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:text-gray-500"
-            onClick={() => setSidebarOpen(true)}
-          >
-            <MenuIcon className="h-6 w-6" />
-          </button>
-
           <div className="flex-1" />
 
           {/* User menu */}
@@ -143,6 +88,9 @@ function DemoLayoutContent({ children }: { children: React.ReactNode }) {
         {/* Page content */}
         <main className="p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
+
+      {/* Mobile bottom navigation */}
+      <DemoBottomNav />
     </div>
   );
 }
@@ -240,23 +188,3 @@ function SettingsIcon({ className }: { className?: string }) {
   );
 }
 
-function MenuIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M4 6h16M4 12h16M4 18h16"
-      />
-    </svg>
-  );
-}
-
-function CloseIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-    </svg>
-  );
-}

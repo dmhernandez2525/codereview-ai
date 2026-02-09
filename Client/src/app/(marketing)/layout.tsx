@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { MarketingBottomNav } from '@/components/bottom-nav';
+
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
@@ -32,7 +34,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             </Link>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="hidden items-center gap-4 md:flex">
             <Link
               href="/login"
               className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
@@ -55,7 +57,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       {/* Footer */}
       <footer className="border-t bg-gray-50 dark:bg-gray-900">
         <div className="mx-auto max-w-7xl px-6 py-12">
-          <div className="grid gap-8 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             <div>
               <div className="flex items-center gap-2">
                 <CodeIcon className="h-6 w-6 text-primary" />
@@ -135,6 +137,9 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
           </div>
         </div>
       </footer>
+
+      {/* Mobile bottom navigation */}
+      <MarketingBottomNav />
     </div>
   );
 }

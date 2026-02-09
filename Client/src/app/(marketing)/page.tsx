@@ -11,7 +11,7 @@ export default function HomePage() {
             AI-Powered Code Reviews
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-6xl">
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl lg:text-6xl">
             Ship better code,{' '}
             <span className="bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
               faster
@@ -48,7 +48,7 @@ export default function HomePage() {
       <section className="border-y bg-white px-6 py-24 dark:bg-gray-950">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Everything you need for better code reviews
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-gray-600 dark:text-gray-400">
@@ -95,7 +95,7 @@ export default function HomePage() {
       <section className="px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight">How it works</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">How it works</h2>
             <p className="mx-auto mt-4 max-w-2xl text-gray-600 dark:text-gray-400">
               Get started in minutes with our simple setup process.
             </p>
@@ -124,7 +124,7 @@ export default function HomePage() {
       {/* CTA Section */}
       <section className="bg-primary px-6 py-24">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Ready to improve your code quality?
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/80">
